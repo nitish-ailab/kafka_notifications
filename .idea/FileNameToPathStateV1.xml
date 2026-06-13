@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="FileNameToPathState">
+    <option name="fileNameToPathMap">
+      <map>
+        <entry key="kafka_notifications/PAYCRAFT_LEARNING_GUIDE.md Lines(1-942)">
+          <value>
+            <list>
+              <option value="$PROJECT_DIR$/kafka_notifications/PAYCRAFT_LEARNING_GUIDE.md" />
+              <option value="$PROJECT_DIR$/kafka_notifications/PAYCRAFT_LEARNING_GUIDE.md" />
+              <option value="$PROJECT_DIR$/kafka_notifications/PAYCRAFT_LEARNING_GUIDE.md" />
+            </list>
+          </value>
+        </entry>
+        <entry key="notification-service/pom.xml Lines(1-80)">
+          <value>
+            <list>
+              <option value="$PROJECT_DIR$/notification-service/pom.xml" />
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

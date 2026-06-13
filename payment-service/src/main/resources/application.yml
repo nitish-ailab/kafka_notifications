@@ -1,0 +1,99 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: payment-service
+
+  # ===== JPA / H2 (Dev Profile) =====
+  datasource:
+    url: jdbc:h2:mem:paymentdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ===== Kafka Producer Configuration =====
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      # Key serializer
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # Value serializer (JSON)
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        # Exactly-once semantics
+        enable.idempotence: true
+        acks: all
+        max.in.flight.requests.per.connection: 5
+        # Retries
+        retries: 2147483647
+        delivery.timeout.ms: 120000
+        request.timeout.ms: 30000
+        # Batching
+        linger.ms: 20
+        batch.size: 16384
+        compression.type: snappy
+
+# ===== Eureka Client =====
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.uuid}
+
+# ===== Actuator =====
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0  # 100% sampling for dev; use 0.1 (10%) in production
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# ===== Resilience4j Circuit Breaker =====
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentGateway:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+  retry:
+    instances:
+      paymentGateway:
+        max-attempts: 3
+        wait-duration: 1s
+        exponential-backoff-multiplier: 2
+
+# ===== Logging =====
+logging:
+  level:
+    com.paycraft: DEBUG
+    org.apache.kafka: WARN
+    org.springframework.kafka: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{correlationId}] %-5level %logger{36} - %msg%n"
