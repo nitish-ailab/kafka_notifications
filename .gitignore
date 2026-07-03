@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+.idea/
+*.iml
+
+.agent/
+.slingshot/
+
+.env
+*.log
