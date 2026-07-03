@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AuthenticationTokenPreferenceState">
+    <option name="authTokenMap">
+      <map>
+        <entry key="kafka_notifications" value="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IlpFbHVmOHRtTWplZEY5ZWlHZDJzaC9XKy8xST0ifQ.eyJ0eXBlIjoiYXQiLCJjbGllbnRJZCI6ImI5N2ZiZWY3LWNhZDktNGU1Ni05ODUwLTM5ZTg2YzhmZGY2MSIsInJlcXVlc3RlZENsaWVudElkIjoiYjk3ZmJlZjctY2FkOS00ZTU2LTk4NTAtMzllODZjOGZkZjYxIiwicHJvdmlkZXJJZCI6InB1YmxpY2lzLWdyb3VwZS1tc2Z0IiwiaWRwIjoibXNmdCIsImlzcyI6Imh0dHBzOi8vc2FwaWVudGFpcHJvZHVjdHMuY29tIiwicm9sZXMiOlsidXNlciJdLCJqdGkiOiJGOUphR2c2YzQ0IiwiaW5kdXN0cnkiOiI0NTNkOWZhZS1mNjNjLTRlOTQtODIxZS0wNzJkNDc0MDg5NmEiLCJVc2VySW5mbyI6eyJpZCI6IjY4ZDI4YWVjLTg1ODUtNDE5OC04OWIzLTFlOThkYTc2NzZlMiIsImVtYWlsIjoibml0cm9oaWxAcHVibGljaXNncm91cGUubmV0IiwiZGlzcGxheU5hbWUiOiJOaXRpc2ggUm9oaWxsYSJ9LCJpYXQiOjE3ODE3OTQ5NzgsImV4cCI6MTc4MTgwNTc3OH0.VM-ZOPPJfJnzLuaFpwmXJ5HaU_Kwf47fnWrCKVgDBgYG2pvZORidWMsVIU5-oKMNmzgCJCOYYPWE4dF1sCZJXKZT4veX5P5SPLeyb-wF5H7uLfYrimJvHXeVuxG7SGRApbmm4FLtW7mP30SUKVp3r_08amtDcJYGydq9UQxP-6UBM3HSY2V_tm1_wkzWZxkUx_UjObuHjAZSsOTJWO2M0gq0Fxjs5y2K96MuSichkyzcUTjrAtCQc5_VR1MFV2MTKztE4NqARSPJXJ2r7glJhbyVsUNzfTGRMgZRraUaS69ks_nSoYJmdrJgArmqoX8PxtElzVisPi3LZrA04n15Dw" />
+      </map>
+    </option>
+    <option name="refreshTokenMap">
+      <map>
+        <entry key="kafka_notifications" value="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IlpFbHVmOHRtTWplZEY5ZWlHZDJzaC9XKy8xST0ifQ.eyJ0eXBlIjoicnQiLCJjbGllbnRJZCI6ImI5N2ZiZWY3LWNhZDktNGU1Ni05ODUwLTM5ZTg2YzhmZGY2MSIsInJlcXVlc3RlZENsaWVudElkIjoiYjk3ZmJlZjctY2FkOS00ZTU2LTk4NTAtMzllODZjOGZkZjYxIiwicHJvdmlkZXJJZCI6InB1YmxpY2lzLWdyb3VwZS1tc2Z0IiwiaWRwIjoibXNmdCIsImlzcyI6Imh0dHBzOi8vc2FwaWVudGFpcHJvZHVjdHMuY29tIiwicm9sZXMiOlsidXNlciJdLCJqdGkiOiI4dHFFUDRuVGNWIiwiaW5kdXN0cnkiOiI0NTNkOWZhZS1mNjNjLTRlOTQtODIxZS0wNzJkNDc0MDg5NmEiLCJVc2VySW5mbyI6eyJpZCI6IjY4ZDI4YWVjLTg1ODUtNDE5OC04OWIzLTFlOThkYTc2NzZlMiIsImVtYWlsIjoibml0cm9oaWxAcHVibGljaXNncm91cGUubmV0IiwiZGlzcGxheU5hbWUiOiJOaXRpc2ggUm9oaWxsYSJ9LCJpYXQiOjE3ODE3OTQ5NzgsImV4cCI6MTc4MTk2Nzc3OH0.TZwrKfaFpcnQmO1Pew0xCsydwOLrGTCDH3FLqmK-Iu_S-z7ldTURBeURfH-SAdsdiUH4tcZrOSUtOjzJSDEZFu_a-b2GXYwjj3a-TOQRBohZxAf4vFGkKhKIMccyvGFD4h0o-XMUDQvhvJUdYSDXCdonwNan9abcMrxQWxro6J1kbxN9LXic3BGM6c56hy1ZqICzP2ybr7y0x2IEeVpH0M1gUGWRoX6-jOzQuKi6al9LWsdiqUvwRjO80CyYMXN2y_tBdXtJvlTPZlLURwey9mIOs4ZeIT9H83gEiL8et6j-0hJrXljoNQ9XSR4cGWeSE6Wx-7HU7R1aMp0RHrTdSg" />
+      </map>
+    </option>
+    <option name="timeWhenAuthTokenWasLastUpdated">
+      <map>
+        <entry key="kafka_notifications" value="1781794978155" />
+      </map>
+    </option>
+    <option name="workSpaceIdMap">
+      <map>
+        <entry key="kafka_notifications" value="6e5756eb-d7e2-4d80-ad07-9d7a51600d85" />
+      </map>
+    </option>
+    <option name="projectIdMap">
+      <map>
+        <entry key="kafka_notifications" value="fa8121c4-e2fc-48f1-9478-8949c04e13cc" />
+      </map>
+    </option>
+    <option name="clientIdMap">
+      <map>
+        <entry key="kafka_notifications" value="b97fbef7-cad9-4e56-9850-39e86c8fdf61" />
+      </map>
+    </option>
+  </component>
+</project>

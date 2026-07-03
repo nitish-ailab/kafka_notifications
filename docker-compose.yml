@@ -24,10 +24,12 @@ services:
       KAFKA_LISTENERS: 'PLAINTEXT://kafka:29092,CONTROLLER://kafka:29093,PLAINTEXT_HOST://0.0.0.0:9092'
       KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
       KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
-      KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
+      KAFKA_LOG_DIRS: '/var/lib/kafka/data'
       CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
     volumes:
-      - kafka-data:/tmp/kraft-combined-logs
+      - kafka-data:/var/lib/kafka/data
+    networks:
+      - paycraft-net
 
   # ===== Kafka UI (for visual inspection) =====
   kafka-ui:
@@ -40,6 +42,8 @@ services:
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
     depends_on:
       - kafka
+    networks:
+      - paycraft-net
 
   # ===== Zipkin (Distributed Tracing) =====
   zipkin:
@@ -47,6 +51,103 @@ services:
     container_name: paycraft-zipkin
     ports:
       - "9411:9411"
+    networks:
+      - paycraft-net
+
+  # ===== PostgreSQL (Primary Write Database) =====
+  postgres:
+    image: postgres:15-alpine
+    container_name: paycraft-postgres
+    environment:
+      POSTGRES_USER: paycraft
+      POSTGRES_PASSWORD: paycraft123
+      POSTGRES_DB: paycraft
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paycraft -d paycraft"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - paycraft-net
+    depends_on:
+      - kafka
+
+  # ===== PostgreSQL Replica (for learning failover patterns) =====
+  postgres-replica:
+    image: postgres:15-alpine
+    container_name: paycraft-postgres-replica
+    environment:
+      POSTGRES_USER: paycraft
+      POSTGRES_PASSWORD: paycraft123
+      POSTGRES_DB: paycraft
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata-replica:/var/lib/postgresql/data
+    networks:
+      - paycraft-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ===== MongoDB (Read-Model Store - CQRS) =====
+  mongo:
+    image: mongo:6.0
+    container_name: paycraft-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    command: ["mongod", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - paycraft-net
+    depends_on:
+      - kafka
+
+  # ===== Redis (Cache + Distributed Locks) =====
+  redis:
+    image: redis:7-alpine
+    container_name: paycraft-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - paycraft-net
+    depends_on:
+      - kafka
 
 volumes:
   kafka-data:
+  pgdata:
+    driver: local
+  pgdata-replica:
+    driver: local
+  mongodata:
+    driver: local
+  redisdata:
+    driver: local
+
+networks:
+  paycraft-net:
+    driver: bridge
+

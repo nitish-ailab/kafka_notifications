@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AppTokenPreferenceState">
+    <option name="appTokenMap">
+      <map>
+        <entry key="5bf5558c" value="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IlpFbHVmOHRtTWplZEY5ZWlHZDJzaC9XKy8xST0ifQ.eyJ0eXBlIjoiYXBwLXRva2VuIiwiaXNzIjoiaHR0cHM6Ly9zYXBpZW50YWlwcm9kdWN0cy5jb20iLCJqdGkiOiJCREtqR2Z0ZWZpIiwiaW5kdXN0cnkiOiI0NTNkOWZhZS1mNjNjLTRlOTQtODIxZS0wNzJkNDc0MDg5NmEiLCJhcHBJZCI6IjFlMGFjN2YyLTQ2NjItNDIzZC04NjhmLWQ3OWI5OTQ1ZThjZCIsImFwcEtleSI6InNrXzc1NzM1MzIxMjRiYWYiLCJhcHBOYW1lIjoiUFNTbGluZ3Nob3QiLCJzZXJ2aWNlcyI6WyJsbG0iLCJzdGF0ZSJdLCJpYXQiOjE3ODE3OTQ0OTYsImV4cCI6MTc4MTc5NjI5Nn0.RIZYGDPyS8KcxYk9EU7Kj8aXPUeO1iLluSiL3l0x1hHIKwjnGPYgt0ueZEO0fg_HhmGd4i8wzfMUCJEI_WPbfVk6sL9K0vOlQiopdGUYz4kvPYzGTj-6nSsPsZMiRUfRlSOgFk3koP_rDfS5DiYtS-T82J4iRCv02KhO4TaEZydQqkUEtCjnJenCXu28J0JoXcIZ80MjSW6Fu9-HpEAfIk7RQlG0KU9Y5VVXeTuiWaKMVH7E7vJZP5-69UJXIMjYcyU_ws4Bd-ceN5zFqANFksoEvriYKZw7sXvIZ_RX-JIlHEJEWx9sTxDiDv3-rW_gk-fJeztXmZi8i47U_8T9Ew" />
+      </map>
+    </option>
+    <option name="timeWhenAppTokenWasLastUpdated">
+      <map>
+        <entry key="5bf5558c" value="1781794979854" />
+      </map>
+    </option>
+    <option name="appTokenExpiryDuration">
+      <map>
+        <entry key="5bf5558c" value="1316000" />
+      </map>
+    </option>
+  </component>
+</project>

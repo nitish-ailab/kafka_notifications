@@ -10,6 +10,13 @@
             </VoteCacheDTO>
           </value>
         </entry>
+        <entry key="1f624f66-d59e-41e3-a2b3-2611ac70f3fd">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-15T08:02:07.238425800Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
         <entry key="29e09787-7d24-460b-979d-8042f1461079">
           <value>
             <VoteCacheDTO>
@@ -17,10 +24,38 @@
             </VoteCacheDTO>
           </value>
         </entry>
+        <entry key="404102fd-7650-4ce4-90cd-9f0f9875b93a">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-15T06:25:01.230408700Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
+        <entry key="96761426-b6cc-4d1d-9687-42aa5880d8eb">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-16T19:21:24.431171900Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
         <entry key="a9f2c99d-851b-4055-9fcb-1052176857e6">
           <value>
             <VoteCacheDTO>
               <option name="voteTime" value="2026-06-01T07:18:10.525404200Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
+        <entry key="af460e45-a5aa-4422-b27d-3cd49e67431d">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-16T19:21:40.893887600Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
+        <entry key="cbd6f85f-878a-40a7-b3fc-623e959d59b6">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-15T06:24:08.082197200Z" />
             </VoteCacheDTO>
           </value>
         </entry>
@@ -42,6 +77,27 @@
           <value>
             <VoteCacheDTO>
               <option name="voteTime" value="2026-05-31T13:55:11.570010400Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
+        <entry key="d9b651b7-4281-4dcd-98e8-ae4fa18bb114">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-15T06:24:00.856080100Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
+        <entry key="dc0b56d3-b0bd-4c48-b254-d7ef2dd9d514">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-15T08:02:23.316010800Z" />
+            </VoteCacheDTO>
+          </value>
+        </entry>
+        <entry key="f80030b0-b26b-462d-bb45-4ce60297fbc4">
+          <value>
+            <VoteCacheDTO>
+              <option name="voteTime" value="2026-06-15T06:24:25.102198Z" />
             </VoteCacheDTO>
           </value>
         </entry>

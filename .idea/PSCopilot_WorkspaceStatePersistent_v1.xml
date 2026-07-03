@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PSCopilot_WorkspaceStatePersistent">
+    <option name="workspaceCategories">
+      <map>
+        <entry key="AgentChangesTracking">
+          <value>
+            <map>
+              <entry key="kafka_notifications" value="f3a7b08f-1559-4a48-80f0-9e19f10a068e_kafka_notifications" />
+            </map>
+          </value>
+        </entry>
+        <entry key="AgentMemoryWorkspaceIdentifier">
+          <value>
+            <map>
+              <entry key="kafka_notifications" value="76db23ef-d7f2-404d-9f12-7ba846613bc8_kafka_notifications" />
+            </map>
+          </value>
+        </entry>
+        <entry key="FileSummarization">
+          <value>
+            <map />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

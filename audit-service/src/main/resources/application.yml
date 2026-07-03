@@ -46,6 +46,7 @@ management:
       exposure:
         include: health,info,metrics,prometheus
   tracing:
+    enabled: false  # Disabled until Zipkin is available
     sampling:
       probability: 1.0
 

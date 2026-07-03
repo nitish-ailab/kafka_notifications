@@ -47,13 +47,54 @@ public class PaymentService {
     private final PaymentMapper paymentMapper;
 
     /**
-     * Initiates a new payment.
+     * <b>Initiates a new payment transaction.</b>
      * <p>
      * 1. Generates a correlation ID for distributed tracing.<br/>
      * 2. Checks idempotency to prevent duplicate charges.<br/>
      * 3. Persists the payment entity.<br/>
      * 4. Publishes a PAYMENT_INITIATED event to Kafka asynchronously.
      * </p>
+     * <p>
+     * This method performs the following steps:
+     * <ol>
+     *   <li>Generates a unique correlation ID for distributed tracing.</li>
+     *   <li>Checks for idempotency using the provided idempotency key to prevent duplicate payments.</li>
+     *   <li>Persists the payment entity in the database with an initial status of "INITIATED".</li>
+     *   <li>Publishes a "PAYMENT_INITIATED" event to Kafka asynchronously for downstream processing.</li>
+     * </ol>
+     * </p>
+     *
+     * <h3>Key Features:</h3>
+     * <ul>
+     *   <li><b>@Transactional:</b> Ensures that all database operations within this method are atomic.
+     *       If any exception occurs, the transaction is rolled back to maintain data consistency.</li>
+     *   <li><b>@Observed:</b> Automatically creates a custom span for distributed tracing,
+     *       enabling visibility into the method's execution in tools like Zipkin or Jaeger.</li>
+     *   <li>Implements the idempotency pattern to prevent duplicate charges for the same request.</li>
+     *   <li>Logs key information, including the correlation ID, for traceability and debugging.</li>
+     * </ul>
+     *
+     * <h3>Benefits in the Project Context:</h3>
+     * <ul>
+     *   <li><b>Distributed Tracing:</b> The `@Observed` annotation integrates with Micrometer Tracing
+     *       to provide detailed insights into the execution of this method, including latency and errors.
+     *       This is critical in a microservices architecture for identifying bottlenecks.</li>
+     *   <li><b>Idempotency:</b> Prevents duplicate payments by checking the idempotency key, ensuring
+     *       that retries (e.g., due to network issues) do not result in duplicate charges.</li>
+     *   <li><b>Event-Driven Architecture:</b> Publishes a Kafka event to notify other services
+     *       (e.g., notification-service, audit-service) about the payment initiation, enabling
+     *       asynchronous processing and decoupling of services.</li>
+     *   <li><b>Atomicity:</b> The `@Transactional` annotation ensures that the payment is only persisted
+     *       and the event is published if all operations succeed, maintaining data integrity.</li>
+     *   <li><b>Correlation ID:</b> Each payment is assigned a unique correlation ID, which is propagated
+     *       across services via Kafka headers. This allows tracing the entire lifecycle of a payment
+     *       across the distributed system.</li>
+     * </ul>
+     *
+     * @param request The payment request containing details such as payer, payee, amount, and currency.
+     * @param idempotencyKey A unique key provided by the client to ensure idempotency of the request.
+     * @return A {@link PaymentResponse} object containing the details of the initiated payment.
+     * @throws DuplicatePaymentException If a payment with the same idempotency key already exists.
      */
     @Transactional
     @Observed(name = "payment.initiate", contextualName = "initiating-payment")

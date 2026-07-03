@@ -71,6 +71,7 @@ management:
     gateway:
       enabled: true
   tracing:
+    enabled: false  # Disabled until Zipkin is available
     sampling:
       probability: 1.0
 

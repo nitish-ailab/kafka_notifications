@@ -66,6 +66,7 @@ management:
     health:
       show-details: always
   tracing:
+    enabled: false  # Disabled until Zipkin is available
     sampling:
       probability: 1.0  # 100% sampling for dev; use 0.1 (10%) in production
   metrics:
