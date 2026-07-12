@@ -1,4 +1,4 @@
-# 🎯 PayCraft Platform - Interview Preparation Guide
+# Senior Technical Architect interview - 🎯 PayCraft Platform - Interview Preparation Guide
 
 > **Goal**: Master this project to confidently answer advanced microservices, Kafka, and distributed systems questions in technical interviews.
 
@@ -555,7 +555,7 @@ interval: 10s
 timeout: 5s
 retries: 5
 
-# A simple "replica" service for dev (not production-ready). For real replicas use streaming replication/Patroni or a managed DB.
+# Senior Technical Architect interview - A simple "replica" service for dev (not production-ready). For real replicas use streaming replication/Patroni or a managed DB.
 postgres-replica:
 image: postgres:15
 container_name: paycraft-postgres-replica
@@ -567,7 +567,7 @@ ports:
 - "5433:5432"
 volumes:
 - pgdata-replica:/var/lib/postgresql/data
-# In a real setup you'd configure replication (streaming) and recovery.conf
+# Senior Technical Architect interview - In a real setup you'd configure replication (streaming) and recovery.conf
 
 mongo:
 image: mongo:6.0

@@ -30,4 +30,24 @@ public class GatewayFallbackController {
                         "timestamp", Instant.now().toString()
                 ));
     }
+
+    @GetMapping("/notification")
+    public ResponseEntity<Map<String, Object>> notificationFallback() {
+        return serviceUnavailable("Notification service is currently unavailable. Please try again later.");
+    }
+
+    @GetMapping("/audit")
+    public ResponseEntity<Map<String, Object>> auditFallback() {
+        return serviceUnavailable("Audit service is currently unavailable. Please try again later.");
+    }
+
+    private ResponseEntity<Map<String, Object>> serviceUnavailable(String message) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(Map.of(
+                        "success", false,
+                        "message", message,
+                        "errorCode", "SERVICE_UNAVAILABLE",
+                        "timestamp", Instant.now().toString()
+                ));
+    }
 }

@@ -1,3 +1,5 @@
+# Senior Technical Architect interview - Distributed Tracing Overview
+
 ### Distributed Tracing Overview
 
 Distributed tracing helps track requests as they propagate through multiple microservices. It provides visibility into the flow of requests, latency, and bottlenecks. In a system with 10 microservices and 3 scaled instances each, distributed tracing ensures that every request is uniquely identified and traceable across all services and instances.

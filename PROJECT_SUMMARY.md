@@ -1,4 +1,4 @@
-# 📋 Project Documentation Summary
+# Senior Technical Architect interview - 📋 Project Documentation Summary
 
 **Generated**: June 26, 2026  
 **Status**: Phase 1 ✅ Complete | Phase 2 🚀 Ready to Execute
@@ -291,22 +291,22 @@ By the end of this journey, you'll be able to:
 
 **Important Commands**:
 ```powershell
-# Start infrastructure
+# Senior Technical Architect interview - Start infrastructure
 docker-compose up -d
 
-# View service status
+# Senior Technical Architect interview - View service status
 docker-compose ps
 
-# Build project
+# Senior Technical Architect interview - Build project
 mvn clean install -DskipTests
 
-# Start a service
+# Senior Technical Architect interview - Start a service
 cd payment-service && mvn spring-boot:run
 
-# Stop infrastructure
+# Senior Technical Architect interview - Stop infrastructure
 docker-compose down
 
-# View logs
+# Senior Technical Architect interview - View logs
 docker-compose logs -f <service-name>
 ```
 

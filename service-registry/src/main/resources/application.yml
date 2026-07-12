@@ -12,3 +12,15 @@ eureka:
   server:
     enable-self-preservation: false
     eviction-interval-timer-in-ms: 5000
+#  Self-preservation is a safety feature in Eureka. When many clients suddenly disappear (e.g., due to a network glitch), Eureka assumes it’s a network problem, not that all those services really died. So, it temporarily stops evicting clients to avoid a “mass extinction.”
+#  Disabling this means Eureka will evict clients as soon as their heartbeats are missed, even if a large number disappear at once.
+#  Eviction interval is how often Eureka checks for and removes clients that haven’t sent a heartbeat.
+#  Shortening this interval (from 60s to 5s) means Eureka will remove “dead” clients much faster.
+#Rapid feedback in dev: When you stop a service, it vanishes from Eureka almost immediately, which is useful for testing and development.
+#Risk of false evictions: If there’s a temporary network hiccup or the JVM pauses, healthy services might be evicted and marked as unavailable, even though they’re actually fine.
+#
+#  Trade-offs
+#Good for development/testing: Fast feedback, easy to see changes.
+#Not recommended for production: Increases the risk of accidentally removing healthy services, which can cause cascading failures or service unavailability.
+#
+#Recommendation: For production, keep self-preservation enabled and use a longer eviction interval (e.g., 60 seconds or more) to avoid false positives.

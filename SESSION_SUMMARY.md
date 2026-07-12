@@ -1,4 +1,4 @@
-# Session Summary - PayCraft Platform Setup
+# Senior Technical Architect interview - Session Summary - PayCraft Platform Setup
 
 ## ✅ What Was Accomplished
 
@@ -165,15 +165,15 @@ This starts:
 
 #### 3. Start Remaining Services
 ```powershell
-# Terminal 3
+# Senior Technical Architect interview - Terminal 3
 cd notification-service
 mvn spring-boot:run
 
-# Terminal 4
+# Senior Technical Architect interview - Terminal 4
 cd audit-service
 mvn spring-boot:run
 
-# Terminal 5
+# Senior Technical Architect interview - Terminal 5
 cd api-gateway
 mvn spring-boot:run
 ```
@@ -241,13 +241,13 @@ Create a payment → Event published to Kafka → Notification sent + Audit logg
 
 ### Key Configuration Changes:
 ```yaml
-# Before (all services):
+# Senior Technical Architect interview - Before (all services):
 management:
   tracing:
     sampling:
       probability: 1.0
 
-# After:
+# Senior Technical Architect interview - After:
 management:
   tracing:
     enabled: false  # Fixed Zipkin dependency issue

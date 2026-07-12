@@ -1,4 +1,4 @@
-# 🏗️ PayCraft Platform - Scalability Roadmap & Action Plan
+# Senior Technical Architect interview - 🏗️ PayCraft Platform - Scalability Roadmap & Action Plan
 
 **Status**: 🚀 In Progress  
 **Last Updated**: June 26, 2026  
@@ -430,13 +430,13 @@ logging:
 
 **Commands**:
 ```bash
-# From C:\D\kafka_notifications
+# Senior Technical Architect interview - From C:\D\kafka_notifications
 docker-compose up -d
 
-# Verify all services are running and healthy
+# Senior Technical Architect interview - Verify all services are running and healthy
 docker-compose ps
 
-# Check logs
+# Senior Technical Architect interview - Check logs
 docker-compose logs -f postgres
 docker-compose logs -f mongo
 docker-compose logs -f redis

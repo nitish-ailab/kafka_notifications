@@ -1,4 +1,4 @@
-# PayCraft Platform — Payment Microservices with Kafka Event Streaming
+# Senior Technical Architect interview - PayCraft Platform — Payment Microservices with Kafka Event Streaming
 
 ## 🏗️ Architecture Overview
 
@@ -57,25 +57,25 @@ mvn clean install -DskipTests
 
 ### 3. Start Services (in order)
 ```bash
-# Terminal 1: Service Registry
+# Senior Technical Architect interview - Terminal 1: Service Registry
 cd service-registry && mvn spring-boot:run
 
-# Terminal 2: Payment Service
+# Senior Technical Architect interview - Terminal 2: Payment Service
 cd payment-service && mvn spring-boot:run
 
-# Terminal 3: Notification Service
+# Senior Technical Architect interview - Terminal 3: Notification Service
 cd notification-service && mvn spring-boot:run
 
-# Terminal 4: Audit Service
+# Senior Technical Architect interview - Terminal 4: Audit Service
 cd audit-service && mvn spring-boot:run
 
-# Terminal 5: API Gateway
+# Senior Technical Architect interview - Terminal 5: API Gateway
 cd api-gateway && mvn spring-boot:run
 ```
 
 ### 4. Test the Flow
 ```bash
-# Initiate a payment
+# Senior Technical Architect interview - Initiate a payment
 curl -X POST http://localhost:8080/api/v1/payments \
   -H "Content-Type: application/json" \
   -H "X-Idempotency-Key: test-key-001" \
@@ -88,10 +88,10 @@ curl -X POST http://localhost:8080/api/v1/payments \
     "description": "Test payment"
   }'
 
-# Process the payment (replace {paymentId} with actual ID)
+# Senior Technical Architect interview - Process the payment (replace {paymentId} with actual ID)
 curl -X POST http://localhost:8080/api/v1/payments/{paymentId}/process
 
-# Check audit trail
+# Senior Technical Architect interview - Check audit trail
 curl http://localhost:8080/api/v1/audit/payment/{paymentId}
 ```
 
@@ -116,6 +116,8 @@ curl http://localhost:8080/api/v1/audit/payment/{paymentId}
 | Actuator endpoints | Health, metrics, Prometheus |
 | Idempotency | `X-Idempotency-Key` header pattern |
 | Pagination | Spring Data `Pageable` in controller/repository |
+
+Gateway-specific learning guide: [API_GATEWAY_LEARNING.md](./API_GATEWAY_LEARNING.md)
 
 ### ✅ Apache Kafka Deep Dive
 | Concept | Where It's Demonstrated |

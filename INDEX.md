@@ -1,4 +1,4 @@
-# 📑 PayCraft Platform - Complete Documentation Index
+# Senior Technical Architect interview - 📑 PayCraft Platform - Complete Documentation Index
 
 **Last Updated**: June 26, 2026  
 **Current Status**: Phase 1 ✅ | Phase 2 🚀 Ready  
@@ -69,6 +69,17 @@
   - Completion checklist
 - **Best for**: Developers ready to implement Phase 2 right now
 
+### **[API_GATEWAY_LEARNING.md](./API_GATEWAY_LEARNING.md)** **GATEWAY DEEP DIVE**
+- **Length**: 20-30 minutes to read
+- **Purpose**: Focused guide for Spring Cloud Gateway concepts implemented in this project
+- **Contains**:
+  - Routing through Eureka
+  - Authentication and authorization at the edge
+  - Rate limiting with Redis
+  - Header, cookie, body, path, and query parameter transformations
+  - Circuit breaker, retry, and fallback behavior
+- **Best for**: Learning gateway-specific code without reading the full roadmap
+
 ### **[scripts/init-postgres.sql](./scripts/init-postgres.sql)** 🗄️ **DATABASE INITIALIZATION**
 - **Purpose**: PostgreSQL initialization script for Docker
 - **Contains**:
@@ -117,6 +128,7 @@
 
 ### For Quick Reference:
 - Need to understand architecture? → **SCALABILITY_ROADMAP.md** Phase Overview
+- Need to learn gateway policies? → **API_GATEWAY_LEARNING.md**
 - Need to start Phase 2? → **PHASE2_EXECUTION.md**
 - Need tech stack details? → **PROJECT_SUMMARY.md** Tech Stack section
 - Need database design? → **scripts/init-postgres.sql**
@@ -351,28 +363,28 @@ By following this roadmap, you'll understand and implement:
 ## 📞 Quick Command Reference
 
 ```powershell
-# Navigate to project
+# Senior Technical Architect interview - Navigate to project
 cd C:\D\kafka_notifications
 
-# Start all infrastructure
+# Senior Technical Architect interview - Start all infrastructure
 docker-compose up -d
 
-# Check status
+# Senior Technical Architect interview - Check status
 docker-compose ps
 
-# View logs
+# Senior Technical Architect interview - View logs
 docker-compose logs -f postgres
 
-# Build project
+# Senior Technical Architect interview - Build project
 mvn clean install -DskipTests
 
-# Start payment service
+# Senior Technical Architect interview - Start payment service
 cd payment-service && mvn spring-boot:run
 
-# Test connectivity
+# Senior Technical Architect interview - Test connectivity
 curl http://localhost:8081/actuator/health
 
-# Stop everything
+# Senior Technical Architect interview - Stop everything
 docker-compose down
 ```
 

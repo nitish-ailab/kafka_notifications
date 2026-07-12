@@ -1,4 +1,4 @@
-# 📘 PayCraft Platform — Complete Learning Guide & Interview Cheat Sheet
+# Senior Technical Architect interview - 📘 PayCraft Platform — Complete Learning Guide & Interview Cheat Sheet
 
 > **Purpose:** This document captures every concept, pattern, configuration, and interview talking point implemented in the PayCraft Platform project. It is designed to help you internalize Spring Boot Microservices and Apache Kafka at a professional level — covering 70–80% of what interviewers typically ask.
 
@@ -866,25 +866,25 @@ mvn clean install -DskipTests
 
 ### Step 3: Start Services (in order)
 ```bash
-# Terminal 1: Service Registry
+# Senior Technical Architect interview - Terminal 1: Service Registry
 cd service-registry && mvn spring-boot:run
 
-# Terminal 2: Payment Service
+# Senior Technical Architect interview - Terminal 2: Payment Service
 cd payment-service && mvn spring-boot:run
 
-# Terminal 3: Notification Service
+# Senior Technical Architect interview - Terminal 3: Notification Service
 cd notification-service && mvn spring-boot:run
 
-# Terminal 4: Audit Service
+# Senior Technical Architect interview - Terminal 4: Audit Service
 cd audit-service && mvn spring-boot:run
 
-# Terminal 5: API Gateway
+# Senior Technical Architect interview - Terminal 5: API Gateway
 cd api-gateway && mvn spring-boot:run
 ```
 
 ### Step 4: Test the Full Flow
 ```bash
-# 1. Initiate a payment
+# Senior Technical Architect interview - 1. Initiate a payment
 curl -X POST http://localhost:8080/api/v1/payments \
   -H "Content-Type: application/json" \
   -H "X-Idempotency-Key: test-key-001" \
@@ -897,29 +897,29 @@ curl -X POST http://localhost:8080/api/v1/payments \
     "description": "Test payment"
   }'
 
-# 2. Process the payment
+# Senior Technical Architect interview - 2. Process the payment
 curl -X POST http://localhost:8080/api/v1/payments/{paymentId}/process
 
-# 3. Check audit trail
+# Senior Technical Architect interview - 3. Check audit trail
 curl http://localhost:8080/api/v1/audit/payment/{paymentId}
 
-# 4. Verify in Kafka UI
-# Open http://localhost:8090 → Topics → payment-events → Messages
+# Senior Technical Architect interview - 4. Verify in Kafka UI
+# Senior Technical Architect interview - Open http://localhost:8090 → Topics → payment-events → Messages
 
-# 5. Verify in Zipkin
-# Open http://localhost:9411 → Find traces
+# Senior Technical Architect interview - 5. Verify in Zipkin
+# Senior Technical Architect interview - Open http://localhost:9411 → Find traces
 ```
 
 ### Step 5: Verify Kafka Behavior
 ```bash
-# List topics
+# Senior Technical Architect interview - List topics
 docker exec paycraft-kafka kafka-topics --bootstrap-server localhost:9092 --list
 
-# Describe consumer groups
+# Senior Technical Architect interview - Describe consumer groups
 docker exec paycraft-kafka kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group notification-group
 docker exec paycraft-kafka kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group audit-group
 
-# View messages in a topic
+# Senior Technical Architect interview - View messages in a topic
 docker exec paycraft-kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic payment-events --from-beginning
 ```
 

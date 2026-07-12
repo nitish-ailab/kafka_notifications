@@ -1,4 +1,4 @@
-# 🚀 Phase 2 Execution Guide - Infrastructure Stack Enhancement
+# Senior Technical Architect interview - 🚀 Phase 2 Execution Guide - Infrastructure Stack Enhancement
 
 **Status**: Ready to Execute  
 **Objective**: Start Docker infrastructure (PostgreSQL, MongoDB, Redis, Kafka)  
@@ -313,13 +313,13 @@ Update each service's `pom.xml` to include:
 ### Step 1: Verify Files are in Place
 
 ```powershell
-# Check that init script exists
+# Senior Technical Architect interview - Check that init script exists
 Test-Path "C:\D\kafka_notifications\scripts\init-postgres.sql"
 
-# Check that roadmap exists
+# Senior Technical Architect interview - Check that roadmap exists
 Test-Path "C:\D\kafka_notifications\SCALABILITY_ROADMAP.md"
 
-# Check that docker-compose has been updated
+# Senior Technical Architect interview - Check that docker-compose has been updated
 Get-Content "C:\D\kafka_notifications\docker-compose.yml" | Select-String "postgres" | Measure-Object
 ```
 
@@ -328,19 +328,19 @@ Expected: All three should return True / should find "postgres" in docker-compos
 ### Step 2: Start Docker Infrastructure
 
 ```powershell
-# Navigate to project root
+# Senior Technical Architect interview - Navigate to project root
 cd C:\D\kafka_notifications
 
-# Start all containers in detached mode
+# Senior Technical Architect interview - Start all containers in detached mode
 docker-compose up -d
 
-# Wait 30 seconds for services to start
+# Senior Technical Architect interview - Wait 30 seconds for services to start
 Start-Sleep -Seconds 30
 
-# Check status of all containers
+# Senior Technical Architect interview - Check status of all containers
 docker-compose ps
 
-# View logs (optional - to debug)
+# Senior Technical Architect interview - View logs (optional - to debug)
 docker-compose logs -f postgres
 docker-compose logs -f mongo
 docker-compose logs -f redis
@@ -363,24 +363,24 @@ paycraft-redis          Up (healthy)    0.0.0.0:6379->6379/tcp
 
 Test PostgreSQL connection:
 ```powershell
-# Using psql (if installed) or Docker
+# Senior Technical Architect interview - Using psql (if installed) or Docker
 docker exec paycraft-postgres psql -U paycraft -d paycraft -c "SELECT datname FROM pg_database WHERE datname = 'payment_service';"
 
-# Expected: payment_service
+# Senior Technical Architect interview - Expected: payment_service
 ```
 
 Test MongoDB connection:
 ```powershell
 docker exec paycraft-mongo mongosh -u admin -p admin123 --eval "db.adminCommand('ping')"
 
-# Expected: { ok: 1 }
+# Senior Technical Architect interview - Expected: { ok: 1 }
 ```
 
 Test Redis connection:
 ```powershell
 docker exec paycraft-redis redis-cli ping
 
-# Expected: PONG
+# Senior Technical Architect interview - Expected: PONG
 ```
 
 ### Step 4: Update Service Configuration Files
@@ -400,14 +400,14 @@ Add the PostgreSQL, Redis, JPA, and Resilience4j dependencies to each service's 
 ```powershell
 cd C:\D\kafka_notifications
 
-# Set JAVA_HOME if not already set
+# Senior Technical Architect interview - Set JAVA_HOME if not already set
 $env:JAVA_HOME = 'C:\Program Files\Microsoft\jdk-17.0.19.10-hotspot'  # Adjust path as needed
 
-# Build all modules
+# Senior Technical Architect interview - Build all modules
 mvn clean install -DskipTests -T1C
 
-# Expected: All modules compile successfully
-# Look for: BUILD SUCCESS
+# Senior Technical Architect interview - Expected: All modules compile successfully
+# Senior Technical Architect interview - Look for: BUILD SUCCESS
 ```
 
 **Time estimate**: 2-3 minutes
@@ -415,22 +415,22 @@ mvn clean install -DskipTests -T1C
 ### Step 7: Test Database Connectivity from Java
 
 ```powershell
-# Terminal 1: Start payment service
+# Senior Technical Architect interview - Terminal 1: Start payment service
 cd C:\D\kafka_notifications\payment-service
 mvn spring-boot:run
 
-# Terminal 2: Test connectivity (after payment service starts)
+# Senior Technical Architect interview - Terminal 2: Test connectivity (after payment service starts)
 curl http://localhost:8081/actuator/health
 
-# Expected response:
-# {
-#   "status": "UP",
-#   "components": {
-#     "db": { "status": "UP" },
-#     "kafka": { "status": "UP" },
-#     "redis": { "status": "UP" }
-#   }
-# }
+# Senior Technical Architect interview - Expected response:
+# Senior Technical Architect interview - {
+# Senior Technical Architect interview - "status": "UP",
+# Senior Technical Architect interview - "components": {
+# Senior Technical Architect interview - "db": { "status": "UP" },
+# Senior Technical Architect interview - "kafka": { "status": "UP" },
+# Senior Technical Architect interview - "redis": { "status": "UP" }
+# Senior Technical Architect interview - }
+# Senior Technical Architect interview - }
 ```
 
 ---
@@ -473,7 +473,7 @@ Error: bind: address already in use
 ```
 **Solution**:
 ```powershell
-# Kill process on specific port (e.g., 5432)
+# Senior Technical Architect interview - Kill process on specific port (e.g., 5432)
 Get-NetTCPConnection -LocalPort 5432 | Stop-Process -Id {$_.OwningProcess} -Force
 ```
 
@@ -483,10 +483,10 @@ Error: psql: could not connect to server
 ```
 **Solution**:
 ```powershell
-# Check logs
+# Senior Technical Architect interview - Check logs
 docker-compose logs postgres
 
-# Restart container
+# Senior Technical Architect interview - Restart container
 docker-compose restart postgres
 ```
 

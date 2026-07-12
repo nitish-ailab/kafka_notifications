@@ -5,39 +5,13 @@ spring:
   application:
     name: api-gateway
 
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
   cloud:
     gateway:
-      # ===== Route Definitions =====
-      routes:
-        - id: payment-service
-          uri: lb://payment-service
-          predicates:
-            - Path=/api/v1/payments/**
-          filters:
-            - name: CircuitBreaker
-              args:
-                name: paymentServiceCB
-                fallbackUri: forward:/fallback/payment
-            - name: Retry
-              args:
-                retries: 3
-                statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE
-                methods: GET
-                backoff:
-                  firstBackoff: 100ms
-                  maxBackoff: 500ms
-                  factor: 2
-
-        - id: notification-service
-          uri: lb://notification-service
-          predicates:
-            - Path=/api/v1/notifications/**
-
-        - id: audit-service
-          uri: lb://audit-service
-          predicates:
-            - Path=/api/v1/audit/**
-
       # ===== Global Filters =====
       default-filters:
         - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
@@ -78,6 +52,17 @@ management:
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway.filter.ratelimit: DEBUG
+    org.springframework.security: INFO
     com.paycraft: DEBUG
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{36} - %msg%n"
+
+gateway:
+  security:
+    jwt:
+      issuer: paycraft-local-auth
+      audience: paycraft-api
+      # Learning-only shared secret for local HMAC-signed JWTs.
+      # Production systems should use an external OAuth2 authorization server and rotated asymmetric keys.
+      secret: paycraft-local-development-secret-must-be-at-least-32-bytes

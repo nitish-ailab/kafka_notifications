@@ -1,4 +1,4 @@
-# PayCraft Platform - Quick Start Guide
+# Senior Technical Architect interview - PayCraft Platform - Quick Start Guide
 
 ## 🚀 Currently Running
 
@@ -96,31 +96,31 @@ Open browser: http://localhost:8761
 
 #### Start Remaining Services
 ```powershell
-# Terminal 3
+# Senior Technical Architect interview - Terminal 3
 cd C:\D\kafka_notifications\notification-service
 mvn spring-boot:run
 
-# Terminal 4  
+# Senior Technical Architect interview - Terminal 4  
 cd C:\D\kafka_notifications\audit-service
 mvn spring-boot:run
 
-# Terminal 5
+# Senior Technical Architect interview - Terminal 5
 cd C:\D\kafka_notifications\api-gateway
 mvn spring-boot:run
 ```
 
 #### Test Full Flow
 ```powershell
-# Create payment
+# Senior Technical Architect interview - Create payment
 Invoke-RestMethod -Method POST -Uri "http://localhost:8080/api/v1/payments" `
   -ContentType "application/json" `
   -Headers @{"X-Idempotency-Key"="test-001"} `
   -Body '{"payerId":"user-123","payeeId":"merchant-456","amount":99.99,"currency":"USD","paymentMethod":"CREDIT_CARD","description":"Test"}'
 
-# Check Kafka UI
+# Senior Technical Architect interview - Check Kafka UI
 Start-Process "http://localhost:8090"
 
-# Check Zipkin traces
+# Senior Technical Architect interview - Check Zipkin traces
 Start-Process "http://localhost:9411"
 ```
 
@@ -312,9 +312,9 @@ eureka:
 ### Issue: "Port already in use"
 **Solution**:
 ```powershell
-# Find process
+# Senior Technical Architect interview - Find process
 Get-NetTCPConnection -LocalPort 8081 | Select-Object OwningProcess
-# Kill it
+# Senior Technical Architect interview - Kill it
 Stop-Process -Id <PID> -Force
 ```
 
